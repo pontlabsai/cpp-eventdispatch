@@ -17,7 +17,7 @@ if it is not installed).
 ## Install
 
 1. **Package:** this repository, tagged releases (`v0.3.3`); header-only.
-2. **Install (CMake):** `FetchContent_Declare(eventdispatch GIT_REPOSITORY https://github.com/pontlabsai/cpp-eventdispatch GIT_TAG v0.3.3)`, `FetchContent_MakeAvailable(eventdispatch)`, then `target_link_libraries(app PRIVATE eventdispatch::eventdispatch)`. Or `cmake --install` it and `find_package(eventdispatch)`.
+2. **Install (CMake):** `FetchContent_Declare(eventdispatch GIT_REPOSITORY https://github.com/pontlabsai/cpp-eventdispatch GIT_TAG v0.3.3)`, `FetchContent_MakeAvailable(eventdispatch)`, then `target_link_libraries(app PRIVATE eventdispatch::eventdispatch)`. Or, with nlohmann/json installed, `cmake --install` it and `find_package(eventdispatch)`.
 3. **Use:** `#include <eventdispatch/eventdispatch.hpp>`.
 4. **Other languages:** [Python](https://github.com/pontlabsai/python-eventdispatch) · [ROS 2](https://github.com/pontlabsai/ros2_eventdispatch) · [Go](https://github.com/pontlabsai/go-eventdispatch) · [Kotlin](https://github.com/pontlabsai/kotlin-eventdispatch) · [TypeScript](https://github.com/pontlabsai/typescript-eventdispatch) · [Rust](https://github.com/pontlabsai/rust-eventdispatch); all follow the [spec](https://github.com/pontlabsai/eventdispatch-spec).
 

@@ -20,6 +20,23 @@ jobs:
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure
 
+  installed:
+    # against a system nlohmann_json: the install and find_package path
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev
+      - run: cmake -S . -B build -DCMAKE_INSTALL_PREFIX=$PWD/prefix
+      - run: cmake --build build -j4 && ctest --test-dir build --output-on-failure
+      - run: cmake --install build
+      - name: find_package from the install
+        run: |
+          mkdir consumer && cp tests/example.cpp consumer/
+          printf 'cmake_minimum_required(VERSION 3.16)\nproject(c CXX)\nfind_package(eventdispatch REQUIRED)\nadd_executable(c example.cpp)\ntarget_link_libraries(c PRIVATE eventdispatch::eventdispatch)\n' > consumer/CMakeLists.txt
+          cmake -S consumer -B consumer/build -DCMAKE_PREFIX_PATH=$PWD/prefix && cmake --build consumer/build && ./consumer/build/c
+
   tsan:
     runs-on: ubuntu-latest
     steps:

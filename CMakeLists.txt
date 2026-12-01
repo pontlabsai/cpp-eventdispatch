@@ -25,13 +25,17 @@ target_include_directories(eventdispatch INTERFACE
 target_compile_features(eventdispatch INTERFACE cxx_std_17)
 target_link_libraries(eventdispatch INTERFACE nlohmann_json::nlohmann_json Threads::Threads)
 
-include(GNUInstallDirs)
-install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(TARGETS eventdispatch EXPORT eventdispatchTargets)
-install(EXPORT eventdispatchTargets NAMESPACE eventdispatch:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/eventdispatch)
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/eventdispatchConfig.cmake
-  "include(CMakeFindDependencyMacro)\nfind_dependency(Threads)\nfind_dependency(nlohmann_json)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/eventdispatchTargets.cmake\")\n")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/eventdispatchConfig.cmake DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/eventdispatch)
+# install and export only against an installed nlohmann_json (a fetched
+# one has no export set to depend on)
+if(nlohmann_json_FOUND)
+  include(GNUInstallDirs)
+  install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(TARGETS eventdispatch EXPORT eventdispatchTargets)
+  install(EXPORT eventdispatchTargets NAMESPACE eventdispatch:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/eventdispatch)
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/eventdispatchConfig.cmake
+    "include(CMakeFindDependencyMacro)\nfind_dependency(Threads)\nfind_dependency(nlohmann_json)\ninclude(\"\${CMAKE_CURRENT_LIST_DIR}/eventdispatchTargets.cmake\")\n")
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/eventdispatchConfig.cmake DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/eventdispatch)
+endif()
 
 if(EVENTDISPATCH_BUILD_TESTS)
   enable_testing()
