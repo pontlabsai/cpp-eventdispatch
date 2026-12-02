@@ -193,9 +193,16 @@ struct Step : ed::SimEvent {
   }
 };
 
+// Nothing queued, scheduled or live, held for 20 polls in a row: between
+// taking an item off the queue and scheduling it, all three read zero
+// for a moment, so one reading is not enough.
 template <class D>
 void quiet(D& d) {
-  until([&] { return d.queue_length() == 0 && d.scheduled_events() == 0 && d.live_events() == 0; });
+  int stable = 0;
+  until([&] {
+    stable = d.queue_length() == 0 && d.scheduled_events() == 0 && d.live_events() == 0 ? stable + 1 : 0;
+    return stable >= 20;
+  });
 }
 
 struct Engine : ed::SimClockCSBQCVED {
